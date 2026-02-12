@@ -11,15 +11,13 @@ endif()
 #####################################
 # Define Targets
 #####################################
-add_subdirectory(hellolib)
-add_subdirectory(helloapp)
+add_subdirectory(ena_cpp)
 
 #####################################
 # Define Install Targets
 #####################################
 install(TARGETS
-  hellolib
-  helloapp
+  ena_cpp
   RUNTIME DESTINATION bin
   LIBRARY DESTINATION lib
   ARCHIVE DESTINATION lib
@@ -28,10 +26,10 @@ install(TARGETS
 
 install(
   FILES 
-    ${CMAKE_SOURCE_DIR}/project/hellolib/include/hellolib.h 
-    ${CMAKE_BINARY_DIR}/exports/hellolib_export.h
+    ${CMAKE_SOURCE_DIR}/project/ena_cpp/include/hellolib.h 
+    ${CMAKE_BINARY_DIR}/exports/ena_cpp_export.h
   DESTINATION 
-    include/hellolib)
+    include/ena_cpp)
 
 install(FILES  
   ${CMAKE_SOURCE_DIR}/LICENSE

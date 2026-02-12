@@ -6,9 +6,9 @@
 #####################################
 # Define Target Information
 #####################################
-set(TARGET_NAME hellolib)
+set(TARGET_NAME ena_cpp)
 set(TARGET_INCLUDE_FOLDER ${CMAKE_CURRENT_SOURCE_DIR}/include)
-set(TARGET_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/hellolib.cpp)
+set(TARGET_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/unify.cpp)
 
 #####################################
 # Support IDE Visualization
@@ -41,9 +41,6 @@ set_target_properties(${TARGET_NAME} PROPERTIES
 # set target compile options as defined in the cmake/compiler_options.cmake Module
 target_compile_options(${TARGET_NAME} PRIVATE ${compiler_options})
 
-# add compiler definition WITH_OPENSSL, if found
-target_compile_definitions(${TARGET_NAME} PRIVATE ${compiler_definitions} $<$<BOOL:${OPENSSL_FOUND}>:WITH_OPENSSL>)
-
 # set target link options as defined in the cmake/compiler_options.cmake Module
 target_link_options(${TARGET_NAME} PRIVATE ${linker_flags})
 
@@ -58,10 +55,6 @@ target_include_directories(${TARGET_NAME}
     # Any other extra include required
 )
 
-# link OpenSSL libraries if present
-if(OPENSSL_FOUND)
-  target_link_libraries(${TARGET_NAME} PUBLIC OpenSSL::SSL OpenSSL::Crypto)
-endif()
 
 if(BUILD_TESTING)
   list(APPEND TEST_CASES
